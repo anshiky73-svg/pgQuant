@@ -439,7 +439,15 @@ mod unit_tests {
 
     #[test]
     fn test_t_confidence_validation() {
-        for confidence in [f64::NEG_INFINITY, -0.1, 0.0, 1.0, 1.1, f64::INFINITY, f64::NAN] {
+        for confidence in [
+            f64::NEG_INFINITY,
+            -0.1,
+            0.0,
+            1.0,
+            1.1,
+            f64::INFINITY,
+            f64::NAN,
+        ] {
             assert!(compute_var_t(0.0, 1.0, 5.0, confidence).is_err());
             assert!(compute_es_t(0.0, 1.0, 5.0, confidence).is_err());
         }
